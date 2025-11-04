@@ -20,11 +20,14 @@ public class BankAccount
 
     public void Withdraw(double amount)
     {
-        Balance -= amount;
-
-        if (Balance < 0)
+        
+        if (Balance - amount < 0)
         {
-            Overdraft?.Invoke(this, new OverdraftEventArgs(amount));
+            Overdraft?.Invoke(this, new OverdraftEventArgs(Balance - amount));
+        }
+        else
+        {
+            Balance -= amount;
         }
     }
 }
